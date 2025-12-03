@@ -1,11 +1,21 @@
-🛰️ GeoScan V5: Rover de Exploración Topográfica y TelemetríaGeoScan V5 es un sistema robótico de bajo costo diseñado para la inspección remota de terrenos irregulares. Utiliza una arquitectura distribuida (Master-Slave) para separar el control motriz de la interfaz de usuario, permitiendo la adquisición de datos topográficos en tiempo real y la generación de mapas de trayectoria (SLAM simplificado) mediante odometría.📋 Características PrincipalesArquitectura Distribuida: Comunicación inalámbrica Bluetooth entre una Estación de Control (Nano) y el Rover (Uno).Telemetría en Tiempo Real: Envío constante de datos <Tiempo, Distancia, Vel_L, Vel_R>.Filtrado Digital: Implementación de algoritmos de suavizado (Media Móvil y Mediana) para eliminar ruido ultrasónico por vibración.Dashboard Web (IoT): Interfaz visual desarrollada en Python (Flask + Socket.IO) con gráficas en vivo (Chart.js).SLAM Lite: Mapeo de la ruta recorrida mediante cálculos de odometría por estima (Dead Reckoning).Data Logging: Exportación automática de misiones a formato CSV/Excel.🛠️ Arquitectura de HardwareEl sistema se compone de dos nodos físicos:1. El Rover (Slave)Cerebro: Arduino UNO R3.Tracción: Driver L298N + 2 Motores DC con reducción (Configuración Diferencial).Sensores: HC-SR04 (Montaje Nadir -90° para perfilado de suelo).Comunicaciones: Módulo Bluetooth HC-05 (Modo Esclavo).Energía: Baterías Li-Ion 7.4V (Potencia) + 9V (Lógica).2. Estación de Control (Master/Gateway)Cerebro: Arduino Nano.Interfaz: Joystick Analógico KY-023.Comunicaciones: Módulo Bluetooth HC-05 (Modo Maestro).Conexión PC: USB Serial (hacia script Python).🔌 Diagrama de Conexiones (Resumen)Rover (Arduino Uno)ComponentePin ArduinoL298N IN1/IN2D4 / D5L298N IN3/IN4D6 / D7L298N ENA/ENBD10 / D11 (PWM)HC-SR04 Trig/EchoD8 / D9Bluetooth RX/TXD3 / D2 (SoftwareSerial)Mando (Arduino Nano)ComponentePin ArduinoJoystick VRx/VRyA0 / A1Bluetooth RX/TXD3 / D2 (SoftwareSerial)🚀 Instalación y UsoRequisitos PreviosArduino IDEPython 3.xLibrerías Arduino: NewPing, SoftwareSerial.Librerías Python: flask, flask-socketio, pyserial.Paso 1: Firmware (Arduino)Cargar rover_slam.ino en el Arduino UNO.Cargar nano_control.ino en el Arduino NANO.Nota: Asegúrate de desconectar los pines RX/TX del Bluetooth al subir el código.Paso 2: Backend (Python)Instalar dependencias:pip install flask flask-socketio pyserial
-Conectar el Arduino Nano al puerto USB de la PC.Verificar el puerto COM (ej. COM3 o /dev/ttyUSB0) y editarlo en la línea 11 de app.py.Ejecutar el servidor:python app.py
-Paso 3: VisualizaciónAbrir un navegador web y entrar a: http://localhost:5000Encender el Rover.¡Mover el joystick y observar el mapeo en tiempo real!📊 Estructura del Proyecto/
-├── arduino_codes/
-│   ├── rover_slam.ino       # Código del Robot
-│   └── nano_control.ino     # Código del Mando
-├── app.py                   # Servidor Backend (Python/Flask)
-├── templates/
-│   └── index.html           # Dashboard Frontend (HTML/JS/CSS)
-└── README.md                # Documentación
-👥 AutoresProyecto desarrollado para la materia de Robótica I - USFX.Univ. Cepeda Choque Alvaro SebastianUniv. Ramirez Leaños Jhon Erick📄 LicenciaEste proyecto está bajo la Licencia MIT - ver el archivo LICENSE.md para más detalles.
+# GeoScan V5: Rover de Inspección Topográfica 🚜📡
+
+![Version](https://img.shields.io/badge/version-5.0-blue) ![Status](https://img.shields.io/badge/status-funcional-green) ![Tech](https://img.shields.io/badge/stack-Arduino%20|%20Python%20|%20Flask-orange)
+
+## 📋 Descripción del Proyecto
+GeoScan V5 es un sistema robótico móvil diseñado para la inspección de terrenos en tiempo real. Utiliza una arquitectura distribuida Master-Slave para separar la lógica de locomoción del control de mando, enviando telemetría a una estación base para visualización de datos mediante algoritmos SLAM básicos (Simultaneous Localization and Mapping).
+
+## 🚀 Características Principales
+* **Arquitectura Distribuida:** Comunicación inalámbrica Bluetooth entre Mando (Maestro) y Rover (Esclavo).
+* **Filtrado de Señal:** Implementación de filtro de mediana (`NewPing`) para eliminación de ruido ultrasónico.
+* **Odometría (Dead Reckoning):** Cálculo de posición (X, Y) basado en vectores de velocidad y tiempo.
+* **Visualización Web Sci-Fi:** Interfaz en modo oscuro con gráficos en tiempo real (Chart.js) y comunicación vía WebSockets.
+
+## 🛠️ Arquitectura del Sistema
+
+### Hardware
+* **Nodo A (Rover):** Arduino UNO + Driver L298N + HC-SR04 (Sensor de Profundidad) + HC-05 (Slave
+
+### Autores 
+* **JHON ERICK RAMIREZ**
+*  **SEBASTIAN CEPEDA** 
