@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.3 Diseño Físico | Rover Topógrafo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;500;700&family=Roboto+Mono:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --blueprint-bg: #003366;
+            --blueprint-line: rgba(255, 255, 255, 0.3);
+            --ink-color: #ffffff;
+            --highlight: #00ffff;
+            --dim-text: #b3cde0;
+        }
+
+        body {
+            background-color: var(--blueprint-bg);
+            background-image: 
+                linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--ink-color);
+            font-family: 'Roboto Mono', monospace;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* MARCO DEL PLANO */
+        .blueprint-frame {
+            border: 4px solid white;
+            padding: 40px;
+            width: 90%;
+            max-width: 1200px;
+            position: relative;
+            background: rgba(0, 51, 102, 0.9);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* CAJETÍN DEL PLANO (Corner Box) */
+        .title-block {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border-top: 4px solid white;
+            border-left: 4px solid white;
+            padding: 20px;
+            background: var(--blueprint-bg);
+            width: 300px;
+        }
+
+        h1 {
+            font-family: 'Teko', sans-serif;
+            text-transform: uppercase;
+            font-size: 3rem;
+            margin: 0;
+            line-height: 1;
+            letter-spacing: 2px;
+            color: var(--highlight);
+        }
+
+        h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.8rem;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid var(--highlight);
+            display: inline-block;
+        }
+
+        /* GRID DE CONTENIDO */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        /* SECCIÓN VISUAL (EL DIBUJO) */
+        .drawing-area {
+            border: 2px dashed var(--blueprint-line);
+            height: 400px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ROBOT ESQUEMÁTICO CSS */
+        .robot-body {
+            width: 200px;
+            height: 280px;
+            border: 3px solid white;
+            border-radius: 15px;
+            position: relative;
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .wheel {
+            width: 40px; height: 80px;
+            border: 3px solid white;
+            background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.2) 5px, rgba(255,255,255,0.2) 10px);
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+        }
+        .wheel.left { left: -45px; }
+        .wheel.right { right: -45px; }
+
+        .caster {
+            width: 30px; height: 30px;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+        }
+
+        .sensor-mount {
+            width: 80px; height: 20px;
+            border: 2px solid var(--highlight);
+            background: rgba(0, 255, 255, 0.1);
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            text-align: center; font-size: 0.6rem; color: var(--highlight);
+        }
+
+        .sensor-cone {
+            width: 0; height: 0;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 60px solid rgba(0, 255, 255, 0.2);
+            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+        }
+
+        /* ANOTACIONES (COTAS) */
+        .dimension-line {
+            position: absolute; background: white;
+        }
+        .dim-text {
+            position: absolute; font-size: 0.8rem; color: var(--highlight); background: var(--blueprint-bg); padding: 0 5px;
+        }
+
+        /* LISTA DE MATERIALES (BOM) */
+        .bom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .bom-table th { text-align: left; border-bottom: 2px solid white; padding: 5px; color: var(--dim-text); }
+        .bom-table td { border-bottom: 1px solid var(--blueprint-line); padding: 8px 5px; }
+        .qty { color: var(--highlight); font-weight: bold; text-align: center; }
+
+        /* CIRCULOS DE DETALLE */
+        .callout {
+            width: 25px; height: 25px; border: 2px solid var(--highlight); border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            position: absolute; background: var(--blueprint-bg); color: var(--highlight); font-weight: bold;
+            font-size: 0.8rem; z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="blueprint-frame">
+        
+        <div class="layout-grid">
+            
+            <!-- COLUMNA 1: VISTA SUPERIOR (DIBUJO) -->
+            <div>
+                <h2>VISTA SUPERIOR (TOP-DOWN)</h2>
+                <div class="drawing-area">
+                    
+                    <!-- Robot -->
+                    <div class="robot-body">
+                        <div class="callout" style="top: 40%; left: 40%;">1</div>
+                        
+                        <!-- Ruedas -->
+                        <div class="wheel left"></div>
+                        <div class="wheel right"></div>
+                        <div class="callout" style="top: 50%; left: -60px;">2</div>
+
+                        <!-- Caster -->
+                        <div class="caster"></div>
+                        <div class="callout" style="bottom: 10px; left: 60%;">3</div>
+
+                        <!-- Sensor (Clave del proyecto) -->
+                        <div class="sensor-mount">HC-SR04</div>
+                        <!-- Cono simulando vista hacia el suelo (aunque aqui es top-down, se entiende conceptualmente) -->
+                        <div class="sensor-cone"></div> 
+                        <div class="callout" style="top: -25px; left: 50%;">4</div>
+
+                        <!-- Arduino -->
+                        <div style="width: 100px; height: 140px; border: 1px dashed white; position: absolute; top: 60px; left: 50%; transform: translateX(-50%); display:flex; justify-content:center; align-items:center; opacity:0.5;">
+                            ELEC.
+                        </div>
+                    </div>
+
+                    <!-- Cotas -->
+                    <div class="dimension-line" style="width: 2px; height: 280px; left: 20px; top: 60px;"></div>
+                    <div class="dim-text" style="left: -20px; top: 180px; transform: rotate(-90deg);">250 mm (Largo)</div>
+
+                </div>
+                <p style="font-size: 0.8rem; color: var(--dim-text); margin-top: 10px;">
+                    * NOTA: El sensor ultrasónico (4) se encuentra montado en voladizo frontal con orientación -Z (Hacia el suelo) para perfilado topográfico.
+                </p>
+            </div>
+
+            <!-- COLUMNA 2: LISTA DE MATERIALES (BOM) -->
+            <div>
+                <h2>LISTA DE MATERIALES (BOM)</h2>
+                <table class="bom-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>DESCRIPCIÓN / COMPONENTE</th>
+                            <th>MATERIAL</th>
+                            <th>CANT.</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="qty">1</td>
+                            <td>Chasis Base 2WD (Plataforma)</td>
+                            <td>Acrílico 3mm</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td class="qty">2</td>
+                            <td>Motores DC con Reductora (1:48)</td>
+                            <td>Plástico/Metal</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td class="qty">3</td>
+                            <td>Rueda Loca (Caster Wheel)</td>
+                            <td>Nylon/Acero</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td class="qty">4</td>
+                            <td>Sensor Ultrasónico HC-SR04</td>
+                            <td>Electrónico</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td class="qty">5</td>
+                            <td>Módulo Driver L298N (Puente H)</td>
+                            <td>PCB / Disipador Alum.</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td class="qty">6</td>
+                            <td>Microcontrolador Arduino UNO R3</td>
+                            <td>PCB</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td class="qty">7</td>
+                            <td>Fuente de Energía (Baterías 18650)</td>
+                            <td>Li-Ion 7.4V</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td class="qty">8</td>
+                            <td>Separadores y Tornillería</td>
+                            <td>Latón / Acero M3</td>
+                            <td>Varias</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2 style="margin-top: 40px;">MONTAJE DEL SENSOR</h2>
+                <div style="border: 1px solid white; padding: 15px;">
+                    <div style="display:flex; align-items:center; gap: 20px;">
+                        <i class="fas fa-arrow-down" style="font-size: 2rem; color: var(--highlight);"></i>
+                        <div>
+                            <strong>CONFIGURACIÓN NADIR</strong><br>
+                            <span style="font-size: 0.8rem; color: var(--dim-text);">
+                                El sensor no apunta al frente (obstáculos). Apunta 90° hacia el suelo.
+                                Distancia Nominal al suelo: <strong>15.0 cm</strong>.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CAJETÍN DE INFORMACIÓN -->
+        <div class="title-block">
+            <div style="font-size: 0.8rem; color: var(--dim-text);">PROYECTO</div>
+            <div style="font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">ROVER TOPÓGRAFO V5</div>
+            
+            <div style="display:flex; justify-content: space-between; border-top: 1px solid white; padding-top: 5px;">
+                <div>
+                    <div style="font-size: 0.7rem;">SECCIÓN</div>
+                    <div style="font-weight:bold;">6.3 DISEÑO FÍSICO</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem;">ESCALA</div>
+                    <div style="font-weight:bold;">1:5 (Aprox)</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.7rem;">REV</div>
+                    <div style="font-weight:bold;">1.0</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

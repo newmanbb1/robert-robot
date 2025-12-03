@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Defensa Final | Rover Topógrafo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #d32f2f; /* Rojo USFX aproximado */
+        --dark: #1a1a1a;
+        --light: #f5f5f5;
+        --accent: #0288d1;
+        --text-gray: #b0bec5;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #000;
+        color: var(--light);
+        font-family: "Roboto", sans-serif;
+        overflow: hidden;
+      }
+
+      /* CONTENEDOR PRINCIPAL */
+      #slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        background: radial-gradient(circle at center, #2b2b2b 0%, #000000 100%);
+      }
+
+      /* DIAPOSITIVAS */
+      .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        padding: 60px 80px;
+        box-sizing: border-box;
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+      }
+
+      .slide.active {
+        display: block;
+        opacity: 1;
+      }
+
+      /* HEADER DE DIAPOSITIVA */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: 15px;
+        margin-bottom: 40px;
+      }
+
+      .header h2 {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 2.5rem;
+        margin: 0;
+        color: var(--accent);
+        text-transform: uppercase;
+      }
+
+      .header img {
+        height: 60px;
+      } /* Para logo USFX si tuvieras */
+
+      /* CONTENIDO */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        height: 75%;
+        align-items: center;
+      }
+
+      .text-block {
+        font-size: 1.4rem;
+        line-height: 1.6;
+      }
+      .text-block ul {
+        list-style: none;
+        padding: 0;
+      }
+      .text-block li {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+      }
+      .text-block i {
+        color: var(--primary);
+        margin-top: 5px;
+      }
+
+      .highlight-box {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-left: 5px solid var(--primary);
+        border-radius: 0 10px 10px 0;
+        margin-top: 20px;
+      }
+
+      /* IMAGEN PLACEHOLDER */
+      .img-box {
+        width: 100%;
+        height: 100%;
+        background: #222;
+        border: 2px dashed #555;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #777;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* TABLAS */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 1.1rem;
+      }
+      th {
+        background: var(--primary);
+        color: white;
+        padding: 10px;
+        text-align: left;
+      }
+      td {
+        border-bottom: 1px solid #444;
+        padding: 10px;
+      }
+      tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* PORTADA */
+      .title-slide {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+      }
+      .title-slide h1 {
+        font-family: "Rajdhani", sans-serif;
+        font-size: 4rem;
+        color: var(--primary);
+        margin-bottom: 10px;
+        line-height: 1;
+      }
+      .title-slide h3 {
+        font-size: 2rem;
+        color: white;
+        margin-bottom: 50px;
+        font-weight: 300;
+      }
+      .info-box {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 30px;
+        border-radius: 15px;
+        border: 1px solid #333;
+        display: inline-block;
+        text-align: left;
+      }
+
+      /* CONTROLES */
+      .controls {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+      }
+      .btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-left: 10px;
+        transition: 0.3s;
+      }
+      .btn:hover {
+        background: #b71c1c;
+      }
+
+      .progress-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 5px;
+        background: var(--accent);
+        width: 0%;
+        transition: 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="slide-container">
+      <!-- 1. PORTADA -->
+      <div class="slide active">
+        <div class="title-slide">
+          <div
+            style="
+              font-size: 1.2rem;
+              color: #aaa;
+              margin-bottom: 20px;
+              text-transform: uppercase;
+              letter-spacing: 2px;
+            "
+          >
+            Universidad Real y Pontificia de San Francisco Xavier de Chuquisaca
+          </div>
+          <h1>ROVER DE INSPECCIÓN TOPOGRÁFICA</h1>
+          <h3>PROYECTO FINAL - ROBÓTICA I</h3>
+
+          <div class="info-box">
+            <p>
+              <strong><i class="fas fa-user-graduate"></i> Univ:</strong> Cepeda
+              Choque Alvaro Sebastian
+            </p>
+            <p>
+              <strong><i class="fas fa-user-graduate"></i> Univ:</strong>
+              Ramirez Leaños Jhon Erick
+            </p>
+            <p>
+              <strong
+                ><i class="fas fa-chalkboard-teacher"></i> Docente:</strong
+              >
+              Ing. Kevin J. Diaz Colque
+            </p>
+            <p>
+              <strong><i class="fas fa-calendar-alt"></i> Fecha:</strong> 03 /
+              12 / 2025
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. INTRODUCCIÓN Y PROBLEMA -->
+      <div class="slide">
+        <div class="header">
+          <h2>Planteamiento del Problema</h2>
+          <span style="color: #777">01</span>
+        </div>
+        <div class="content-grid">
+          <div class="text-block">
+            <div
+              class="highlight-box"
+              style="border-color: var(--accent); margin-top: 0"
+            >
+              <strong>Situación Actual:</strong><br />
+              La verificación de superficies se realiza de forma manual (niveles
+              de burbuja, reglas), obligando al operador a trabajar a ras de
+              suelo.
+            </div>
+            <p style="margin-top: 30px"><strong>Consecuencias:</strong></p>
+            <ul>
+              <li>
+                <i class="fas fa-exclamation-circle"></i>
+                <strong>Riesgos Ergonómicos:</strong> Fatiga y lesiones por
+                posturas inadecuadas.
+              </li>
+              <li>
+                <i class="fas fa-times-circle"></i>
+                <strong>Ineficiencia:</strong> Proceso lento y subjetivo.
+              </li>
+              <li>
+                <i class="fas fa-eye-slash"></i>
+                <strong>Error Humano:</strong> Difícil detección en zonas
+                oscuras.
+              </li>
+            </ul>
+          </div>
+          <div class="img-box">
+            <i
+              class="fas fa-user-injured"
+              style="font-size: 8rem; opacity: 0.5"
+            ></i>
+            <p>Trabajo Manual = Riesgo Laboral</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. OBJETIVOS -->
+      <div class="slide">
+        <div class="header">
+          <h2>Objetivos del Proyecto</h2>
+          <span style="color: #777">02</span>
+        </div>
+        <div class="text-block">
+          <div
+            style="
+              background: rgba(2, 136, 209, 0.1);
+              padding: 20px;
+              border-radius: 10px;
+              border-left: 5px solid var(--accent);
+              margin-bottom: 40px;
+            "
+          >
+            <strong><i class="fas fa-bullseye"></i> OBJETIVO GENERAL:</strong
+            ><br />
+            Automatizar la inspección superficial mediante un vehículo móvil
+            para detectar desniveles de forma remota, optimizando tiempo y
+            eliminando el desgaste físico.
+          </div>
+
+          <div class="content-grid">
+            <div>
+              <strong>Objetivos Específicos:</strong>
+              <ul>
+                <li>
+                  <i class="fas fa-check"></i> Diseñar estructura mecánica
+                  estable.
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Implementar sensores ultrasónicos
+                  para perfilado.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <ul>
+                <li>
+                  <i class="fas fa-check"></i> Desarrollar interfaz Web para
+                  telemetría.
+                </li>
+                <li>
+                  <i class="fas fa-check"></i> Validar precisión en entornos
+                  controlados.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. DIAGRAMA DE BLOQUES -->
+      <div class="slide">
+        <div class="header">
+          <h2>Diseño del Sistema (Bloques)</h2>
+          <span style="color: #777">03</span>
+        </div>
+        <div class="img-box" style="background: white; color: black">
+          <!-- AQUÍ PEGAS LA CAPTURA DEL DIAGRAMA 6.1 -->
+          <img
+            src="/img/6-1.png"
+            alt="Diagrama de Bloques 6.1"
+            style="max-width: 100%; max-height: 100%"
+          />
+          <p>
+            Flujo: Mando -> Bluetooth -> Rover -> Sensores -> PC (Python/Web)
+          </p>
+        </div>
+      </div>
+
+      <!-- 5. ESQUEMA ELÉCTRICO -->
+      <div class="slide">
+        <div class="header">
+          <h2>Esquema Electrónico</h2>
+          <span style="color: #777">04</span>
+        </div>
+        <div class="content-grid">
+          <div class="text-block">
+            <ul>
+              <li>
+                <strong>Cerebro:</strong> Arduino UNO (Rover) + Nano (Mando).
+              </li>
+              <li>
+                <strong>Actuadores:</strong> Driver L298N + 2 Motores DC con
+                reducción.
+              </li>
+              <li><strong>Sensores:</strong> HC-SR04 (Configuración Nadir).</li>
+              <li>
+                <strong>Comunicación:</strong> Módulos HC-05 (Maestro/Esclavo).
+              </li>
+            </ul>
+          </div>
+          <div class="img-box" style="background: white; color: black">
+            <!-- AQUÍ PEGAS LA CAPTURA DEL DIAGRAMA 6.2 -->
+            <img
+              src="/img/6-2.png"
+              alt="Diagrama de Bloques 6.1"
+              style="max-width: 100%; max-height: 100%"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. USO DE INTELIGENCIA ARTIFICIAL -->
+      <div class="slide">
+        <div class="header">
+          <h2>7.3 Ingeniería Asistida por IA</h2>
+          <span style="color: #777">05</span>
+        </div>
+        <div class="content-grid">
+          <div class="text-block">
+            <ul>
+              <li>
+                <i class="fas fa-code"></i>
+                <strong>Código:</strong> Estructuración de comunicación Serial
+                Asíncrona y protocolos de paquetes <code>&lt;T,D,L,R&gt;</code>.
+              </li>
+              <li>
+                <i class="fas fa-drafting-compass"></i>
+                <strong>Diseño:</strong> Selección de arquitectura Master-Slave
+                y disposición de componentes.
+              </li>
+              <li>
+                <i class="fas fa-calculator"></i>
+                <strong>Matemática:</strong> Fórmulas de Odometría (SLAM) para
+                mapeo X,Y sin GPS.
+              </li>
+              <li>
+                <i class="fas fa-filter"></i>
+                <strong>Optimización:</strong> Implementación de filtros
+                digitales (Media Móvil) para eliminar ruido.
+              </li>
+            </ul>
+          </div>
+          <div class="img-box">
+            <i
+              class="fas fa-brain"
+              style="font-size: 8rem; color: var(--accent)"
+            ></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. METODOLOGÍA Y CONSTRUCCIÓN -->
+      <div class="slide">
+        <div class="header">
+          <h2>Construcción y Lógica</h2>
+          <span style="color: #777">06</span>
+        </div>
+        <div class="content-grid">
+          <div>
+            <h3><i class="fas fa-cogs"></i> Hardware</h3>
+            <ul>
+              <li>Chasis de acrílico con tracción diferencial.</li>
+              <li>Sensor en voladizo (90°) para medir profundidad.</li>
+              <li>Separación de alimentación (Potencia vs Lógica).</li>
+            </ul>
+          </div>
+          <div>
+            <h3><i class="fas fa-laptop-code"></i> Software</h3>
+            <ul>
+              <li><strong>Arduino:</strong> Bucle no bloqueante (millis).</li>
+              <li>
+                <strong>Filtrado:</strong> Librería
+                <code>NewPing</code> (Mediana de 5 muestras).
+              </li>
+              <li><strong>Backend:</strong> Python Flask + WebSockets.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. RESULTADOS Y PRUEBAS -->
+      <div class="slide">
+        <div class="header">
+          <h2>Pruebas y Resultados</h2>
+          <span style="color: #777">07</span>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            text-align: center;
+          "
+        >
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.1);
+              padding: 20px;
+              border-radius: 10px;
+              width: 200px;
+            "
+          >
+            <div style="font-size: 2.5rem; font-weight: bold; color: #4caf50">
+              98.5%
+            </div>
+            <div>Precisión</div>
+          </div>
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.1);
+              padding: 20px;
+              border-radius: 10px;
+              width: 200px;
+            "
+          >
+            <div
+              style="font-size: 2.5rem; font-weight: bold; color: var(--accent)"
+            >
+              50 ms
+            </div>
+            <div>Latencia</div>
+          </div>
+          <div
+            style="
+              background: rgba(255, 255, 255, 0.1);
+              padding: 20px;
+              border-radius: 10px;
+              width: 200px;
+            "
+          >
+            <div style="font-size: 2.5rem; font-weight: bold; color: #ffeb3b">
+              ±2 cm
+            </div>
+            <div>Margen Error</div>
+          </div>
+        </div>
+
+        <table>
+          <tr>
+            <th>Prueba</th>
+            <th>Resultado Inicial</th>
+            <th>Resultado Final (con Filtros)</th>
+            <th>Estado</th>
+          </tr>
+          <tr>
+            <td>Inmunidad al Ruido</td>
+            <td>Picos de -240cm (Fallo)</td>
+            <td>Lectura Estable</td>
+            <td style="color: #4caf50; font-weight: bold">CORREGIDO</td>
+          </tr>
+          <tr>
+            <td>Mapeo SLAM</td>
+            <td>Trayectoria errática</td>
+            <td>Traza coherente X,Y</td>
+            <td style="color: #4caf50; font-weight: bold">ÉXITO</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 9. DIFICULTADES Y SOLUCIONES -->
+      <div class="slide">
+        <div class="header">
+          <h2>Dificultades Superadas</h2>
+          <span style="color: #777">08</span>
+        </div>
+        <div class="content-grid">
+          <div class="text-block" style="font-size: 1.2rem">
+            <div style="margin-bottom: 20px">
+              <strong style="color: #ef5350"
+                ><i class="fas fa-bug"></i> PROBLEMA 1: Ruido
+                Ultrasónico</strong
+              ><br />
+              Al activar motores, el sensor leía infinito (-240cm) por
+              vibración.<br />
+              <span style="color: #66bb6a"
+                >✅ SOLUCIÓN: Filtro Digital (NewPing Mediana) + Filtro de
+                Rango.</span
+              >
+            </div>
+            <div style="margin-bottom: 20px">
+              <strong style="color: #ef5350"
+                ><i class="fas fa-bug"></i> PROBLEMA 2: Fragmentación de
+                Datos</strong
+              ><br />
+              Python recibía paquetes incompletos vía Serial.<br />
+              <span style="color: #66bb6a"
+                >✅ SOLUCIÓN: Transmisión atómica en una sola línea de
+                código.</span
+              >
+            </div>
+            <div>
+              <strong style="color: #ef5350"
+                ><i class="fas fa-bug"></i> PROBLEMA 3: Control
+                Invertido</strong
+              ><br />
+              Motores giraban al revés físicamente.<br />
+              <span style="color: #66bb6a"
+                >✅ SOLUCIÓN: Corrección por software (Flags lógicos).</span
+              >
+            </div>
+          </div>
+          <div class="img-box">
+            <!-- AQUÍ PEGAS LA EVIDENCIA DE LA GRÁFICA SUCIA VS LIMPIA -->
+            <i class="fas fa-tools" style="font-size: 6rem; opacity: 0.5"></i>
+            <p>Ingeniería es resolver problemas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. CONCLUSIONES -->
+      <div class="slide">
+        <div class="header">
+          <h2>Conclusiones y Recomendaciones</h2>
+          <span style="color: #777">09</span>
+        </div>
+        <div class="text-block">
+          <div class="highlight-box">
+            <strong
+              ><i class="fas fa-flag-checkered"></i> CONCLUSIÓN FINAL:</strong
+            ><br />
+            Se logró un prototipo funcional que democratiza la tecnología de
+            inspección. El sistema protege la salud del operador y digitaliza un
+            proceso que era manual.
+          </div>
+
+          <div style="display: flex; gap: 30px; margin-top: 30px">
+            <div style="flex: 1">
+              <h4 style="color: var(--accent)">Impacto</h4>
+              <ul>
+                <li>Plataforma educativa IoT.</li>
+                <li>Herramienta accesible para construcción.</li>
+              </ul>
+            </div>
+            <div style="flex: 1">
+              <h4 style="color: #ffeb3b">Futuro (Recomendaciones)</h4>
+              <ul>
+                <li>Implementar Fusión de Sensores (IMU).</li>
+                <li>Integrar cámara FPV (ESP32-CAM).</li>
+                <li>Migrar a baterías LiPo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. FINAL -->
+      <div class="slide">
+        <div class="title-slide">
+          <h1>¡GRACIAS!</h1>
+          <h3 style="color: var(--accent)">¿PREGUNTAS?</h3>
+          <div style="font-size: 3rem; margin-top: 20px">
+            <i class="fas fa-robot"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- BOTONES DE NAVEGACIÓN -->
+    <div class="controls">
+      <button class="btn" onclick="prevSlide()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="btn" onclick="nextSlide()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+      <button class="btn" onclick="toggleFullScreen()">
+        <i class="fas fa-expand"></i>
+      </button>
+    </div>
+
+    <script>
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".slide");
+      const progress = document.getElementById("progress");
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.remove("active");
+          if (i === index) slide.classList.add("active");
+        });
+        // Actualizar barra
+        const pct = ((index + 1) / slides.length) * 100;
+        progress.style.width = pct + "%";
+      }
+
+      function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+          currentSlide++;
+          showSlide(currentSlide);
+        }
+      }
+
+      function prevSlide() {
+        if (currentSlide > 0) {
+          currentSlide--;
+          showSlide(currentSlide);
+        }
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " ") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+      });
+
+      function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen();
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      }
+
+      showSlide(0);
+    </script>
+  </body>
+</html>

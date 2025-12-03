@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.1 Diagrama de Bloques | Rover Topógrafo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --box-bg: #ffffff;
+            --primary: #2563eb;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --text: #1e293b;
+            --line-color: #94a3b8;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            color: #1e293b;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+            margin-bottom: 40px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .diagram-container {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            max-width: 1200px;
+        }
+
+        /* COLUMNAS DEL SISTEMA */
+        .system-column {
+            background: rgba(255,255,255,0.5);
+            border: 2px dashed #cbd5e1;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            min-width: 250px;
+        }
+
+        .system-title {
+            text-align: center;
+            font-weight: bold;
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* BLOQUES INDIVIDUALES */
+        .block {
+            background: var(--box-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-left: 5px solid gray;
+            position: relative;
+            transition: transform 0.2s;
+        }
+        .block:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+
+        .block h3 { margin: 0 0 5px 0; font-size: 1rem; }
+        .block p { margin: 0; font-size: 0.8rem; color: #64748b; }
+        .icon { float: right; font-size: 1.5rem; opacity: 0.2; }
+
+        /* COLORES POR TIPO */
+        .input { border-left-color: var(--accent); } /* Sensores/Entrada */
+        .process { border-left-color: var(--primary); } /* Cerebro/Proceso */
+        .output { border-left-color: var(--secondary); } /* Actuadores/Salida */
+
+        /* FLECHAS DE FLUJO (SVG) */
+        .arrow-down {
+            text-align: center; color: var(--line-color); font-size: 1.2rem;
+            margin: -10px 0; z-index: 1;
+        }
+
+        /* CONEXIONES INALÁMBRICAS */
+        .wireless-link {
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, var(--primary) 0, var(--primary) 5px, transparent 5px, transparent 10px);
+            animation: flow 1s linear infinite;
+        }
+        @keyframes flow { 0% { background-position: 0 0; } 100% { background-position: 20px 0; } }
+
+        /* LEYENDA */
+        .legend {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>6.1 Diagrama de Bloques: Flujo de Datos</h1>
+
+    <div class="diagram-container">
+
+        <!-- SISTEMA 1: ESTACIÓN DE CONTROL (MANDO) -->
+        <div class="system-column">
+            <div class="system-title">Subsistema de Control (Mando)</div>
+            
+            <!-- Entrada -->
+            <div class="block input">
+                <i class="fas fa-gamepad icon"></i>
+                <h3>Joystick Analógico</h3>
+                <p>Genera señales X, Y (Voltaje 0-5V)</p>
+            </div>
+            
+            <div class="arrow-down">↓</div>
+
+            <!-- Proceso -->
+            <div class="block process">
+                <i class="fas fa-microchip icon"></i>
+                <h3>Arduino Nano</h3>
+                <p>Lee analógicos, mapea a PWM, genera paquete de datos.</p>
+            </div>
+
+            <div class="arrow-down">↓</div>
+
+            <!-- Salida/Com -->
+            <div class="block output">
+                <i class="fab fa-bluetooth-b icon"></i>
+                <h3>Módulo HC-05 (Maestro)</h3>
+                <p>Transmite órdenes vía RF (Bluetooth).</p>
+            </div>
+        </div>
+
+        <!-- CONEXIÓN INALÁMBRICA -->
+        <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; color: var(--primary);">
+            <i class="fas fa-wifi"></i>
+            <span style="font-size:0.8rem; font-weight:bold;">ENLACE BT</span>
+            <i class="fas fa-exchange-alt"></i>
+        </div>
+
+        <!-- SISTEMA 2: ROVER DE CAMPO -->
+        <div class="system-column">
+            <div class="system-title">Subsistema Rover (Robot)</div>
+
+            <!-- Entrada/Com -->
+            <div class="block input">
+                <i class="fab fa-bluetooth-b icon"></i>
+                <h3>Módulo HC-05 (Esclavo)</h3>
+                <p>Recibe órdenes, envía telemetría.</p>
+            </div>
+
+            <div class="arrow-down">↓</div>
+
+            <!-- Proceso -->
+            <div class="block process">
+                <i class="fas fa-microchip icon"></i>
+                <h3>Arduino UNO</h3>
+                <p>Decodifica órdenes, controla motores PID, lee sensores.</p>
+            </div>
+
+            <div class="arrow-down">↓</div>
+
+            <div style="display:flex; gap:10px;">
+                <!-- Salida 1 -->
+                <div class="block output" style="flex:1;">
+                    <i class="fas fa-car-battery icon"></i>
+                    <h3>Driver L298N</h3>
+                    <p>Potencia a Motores DC.</p>
+                </div>
+                <!-- Salida 2 -->
+                <div class="block input" style="flex:1; border-left-color: var(--accent);">
+                    <i class="fas fa-satellite-dish icon"></i>
+                    <h3>Sensor HC-SR04</h3>
+                    <p>Mide distancia al suelo (Topografía).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RETORNO DE DATOS -->
+        <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; color: var(--secondary);">
+            <i class="fas fa-usb"></i>
+            <span style="font-size:0.8rem; font-weight:bold;">USB SERIAL</span>
+            <i class="fas fa-arrow-right"></i>
+        </div>
+
+        <!-- SISTEMA 3: PROCESAMIENTO (PC) -->
+        <div class="system-column">
+            <div class="system-title">Subsistema de Procesamiento</div>
+
+            <!-- Proceso -->
+            <div class="block process" style="border-left-color: #8b5cf6;">
+                <i class="fab fa-python icon"></i>
+                <h3>Backend Python</h3>
+                <p>Lee puerto Serial, calcula Odometría (SLAM), guarda CSV.</p>
+            </div>
+
+            <div class="arrow-down">↓</div>
+
+            <!-- Salida Visual -->
+            <div class="block output" style="border-left-color: #ef4444;">
+                <i class="fas fa-desktop icon"></i>
+                <h3>Frontend Web</h3>
+                <p>Visualización de Mapa, Perfil y Alertas en tiempo real.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="legend">
+        <div><span class="dot" style="background:var(--accent)"></span> Entrada</div>
+        <div><span class="dot" style="background:var(--primary)"></span> Proceso</div>
+        <div><span class="dot" style="background:var(--secondary)"></span> Salida/Actuadores</div>
+    </div>
+
+</body>
+</html>

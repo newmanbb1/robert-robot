@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2 Esquema Eléctrico | Rover Topógrafo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --primary: #0f172a;
+            --accent-uno: #00979d; /* Color Arduino Uno */
+            --accent-nano: #00878f; /* Color Arduino Nano */
+            --wire-pwr: #ef4444;
+            --wire-gnd: #1e293b;
+            --wire-sig: #3b82f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+            font-size: 2.5rem;
+            border-bottom: 4px solid var(--accent-uno);
+            padding-bottom: 10px;
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-family: 'Rajdhani', sans-serif;
+            color: #64748b;
+            margin-top: 0;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 5px;
+        }
+
+        /* CONTENEDOR DE DIAGRAMAS */
+        .schematic-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        /* TARJETA DE CIRCUITO */
+        .circuit-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* REPRESENTACIÓN VISUAL */
+        .visual-layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .mcu-box {
+            width: 140px;
+            height: 180px;
+            background: var(--primary);
+            color: white;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            z-index: 2;
+            border: 4px solid var(--accent-uno);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .peripheral-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 2;
+        }
+
+        .component-box {
+            background: white;
+            border: 2px solid #94a3b8;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 140px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .component-box i { font-size: 1.2rem; }
+
+        /* TABLA TÉCNICA */
+        .pinout-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .pinout-table th {
+            text-align: left;
+            background: #f1f5f9;
+            padding: 8px;
+            border-bottom: 2px solid #cbd5e1;
+            color: #475569;
+        }
+
+        .pinout-table td {
+            padding: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .pin-tag {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: white;
+        }
+        .bg-pwr { background-color: var(--wire-pwr); }
+        .bg-gnd { background-color: var(--wire-gnd); }
+        .bg-sig { background-color: var(--wire-sig); }
+        .bg-pwm { background-color: #d946ef; }
+        .bg-com { background-color: #f59e0b; }
+
+        /* DECORACIÓN DE CABLES (LÍNEAS) */
+        .wire-line {
+            position: absolute;
+            height: 2px;
+            background: #cbd5e1;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>6.2 Esquema de Conexiones Eléctricas</h1>
+
+    <div class="schematic-container">
+
+        <!-- CIRCUITO 1: ROVER (ARDUINO UNO) -->
+        <div class="circuit-card">
+            <h2><i class="fas fa-robot"></i> Nodo A: Rover Topógrafo</h2>
+            
+            <!-- Visual -->
+            <div class="visual-layout">
+                <!-- Izquierda: Sensores -->
+                <div class="peripheral-group">
+                    <div class="component-box" style="border-color: #f59e0b;">
+                        <i class="fab fa-bluetooth-b" style="color:#f59e0b"></i> HC-05 (Slave)
+                    </div>
+                    <div class="component-box" style="border-color: #10b981;">
+                        <i class="fas fa-satellite-dish" style="color:#10b981"></i> HC-SR04
+                    </div>
+                </div>
+
+                <!-- Centro: MCU -->
+                <div class="mcu-box">
+                    ARDUINO<br>UNO
+                </div>
+
+                <!-- Derecha: Actuadores -->
+                <div class="peripheral-group">
+                    <div class="component-box" style="border-color: #ef4444;">
+                        <i class="fas fa-car-battery" style="color:#ef4444"></i> Driver L298N
+                    </div>
+                    <div class="component-box" style="border-style: dashed;">
+                        <i class="fas fa-battery-full"></i> Batería 7.4V
+                    </div>
+                </div>
+                
+                <!-- Líneas decorativas simples -->
+                <div class="wire-line" style="top: 50%; left: 160px; width: 80px;"></div>
+                <div class="wire-line" style="top: 50%; right: 160px; width: 80px;"></div>
+            </div>
+
+            <!-- Tabla Técnica -->
+            <table class="pinout-table">
+                <thead>
+                    <tr>
+                        <th>COMPONENTE</th>
+                        <th>PIN EXT.</th>
+                        <th>PIN ARDUINO</th>
+                        <th>FUNCIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Bluetooth -->
+                    <tr>
+                        <td rowspan="4" style="font-weight:bold; color:#f59e0b;">Módulo BT<br>HC-05</td>
+                        <td>VCC</td><td><span class="pin-tag bg-pwr">5V</span></td><td>Alimentación</td>
+                    </tr>
+                    <tr><td>GND</td><td><span class="pin-tag bg-gnd">GND</span></td><td>Tierra Común</td></tr>
+                    <tr><td>TX</td><td><span class="pin-tag bg-com">D2</span></td><td>Software Serial RX</td></tr>
+                    <tr><td>RX</td><td><span class="pin-tag bg-com">D3</span></td><td>Software Serial TX</td></tr>
+                    
+                    <!-- Ultrasonico -->
+                    <tr>
+                        <td rowspan="4" style="font-weight:bold; color:#10b981;">Sensor<br>HC-SR04</td>
+                        <td>VCC</td><td><span class="pin-tag bg-pwr">5V</span></td><td>Alimentación</td>
+                    </tr>
+                    <tr><td>GND</td><td><span class="pin-tag bg-gnd">GND</span></td><td>Tierra</td></tr>
+                    <tr><td>Trig</td><td><span class="pin-tag bg-sig">D8</span></td><td>Disparo Pulso</td></tr>
+                    <tr><td>Echo</td><td><span class="pin-tag bg-sig">D9</span></td><td>Recepción Eco</td></tr>
+
+                    <!-- Motores -->
+                    <tr>
+                        <td rowspan="6" style="font-weight:bold; color:#ef4444;">Driver<br>L298N</td>
+                        <td>IN1 / IN2</td><td><span class="pin-tag bg-sig">D4 / D5</span></td><td>Dirección Izq.</td>
+                    </tr>
+                    <tr><td>IN3 / IN4</td><td><span class="pin-tag bg-sig">D6 / D7</span></td><td>Dirección Der.</td></tr>
+                    <tr><td>ENA</td><td><span class="pin-tag bg-pwm">D10 ~</span></td><td>Velocidad PWM A</td></tr>
+                    <tr><td>ENB</td><td><span class="pin-tag bg-pwm">D11 ~</span></td><td>Velocidad PWM B</td></tr>
+                    <tr><td>12V</td><td><span class="pin-tag bg-pwr">VIN</span></td><td>Entrada Batería</td></tr>
+                    <tr><td>GND</td><td><span class="pin-tag bg-gnd">GND</span></td><td>Tierra Común</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- CIRCUITO 2: MANDO (ARDUINO NANO) -->
+        <div class="circuit-card">
+            <h2><i class="fas fa-gamepad"></i> Nodo B: Estación de Control</h2>
+
+            <!-- Visual -->
+            <div class="visual-layout">
+                <!-- Izquierda -->
+                <div class="peripheral-group">
+                    <div class="component-box" style="border-color: #8b5cf6;">
+                        <i class="fas fa-gamepad" style="color:#8b5cf6"></i> Joystick KY-023
+                    </div>
+                </div>
+
+                <!-- Centro -->
+                <div class="mcu-box" style="border-color: var(--accent-nano); background: #0e7490;">
+                    ARDUINO<br>NANO
+                </div>
+
+                <!-- Derecha -->
+                <div class="peripheral-group">
+                    <div class="component-box" style="border-color: #f59e0b;">
+                        <i class="fab fa-bluetooth-b" style="color:#f59e0b"></i> HC-05 (Master)
+                    </div>
+                    <div class="component-box" style="border-color: #3b82f6;">
+                        <i class="fas fa-desktop" style="color:#3b82f6"></i> PC / USB
+                    </div>
+                </div>
+
+                <!-- Líneas -->
+                <div class="wire-line" style="top: 50%; left: 160px; width: 80px;"></div>
+                <div class="wire-line" style="top: 50%; right: 160px; width: 80px;"></div>
+            </div>
+
+            <!-- Tabla Técnica -->
+            <table class="pinout-table">
+                <thead>
+                    <tr>
+                        <th>COMPONENTE</th>
+                        <th>PIN EXT.</th>
+                        <th>PIN ARDUINO</th>
+                        <th>FUNCIÓN</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Joystick -->
+                    <tr>
+                        <td rowspan="4" style="font-weight:bold; color:#8b5cf6;">Joystick<br>Analógico</td>
+                        <td>VCC</td><td><span class="pin-tag bg-pwr">5V</span></td><td>Alimentación</td>
+                    </tr>
+                    <tr><td>GND</td><td><span class="pin-tag bg-gnd">GND</span></td><td>Tierra</td></tr>
+                    <tr><td>VRx</td><td><span class="pin-tag bg-sig">A0</span></td><td>Eje X (Giro)</td></tr>
+                    <tr><td>VRy</td><td><span class="pin-tag bg-sig">A1</span></td><td>Eje Y (Avance)</td></tr>
+
+                    <!-- Bluetooth -->
+                    <tr>
+                        <td rowspan="4" style="font-weight:bold; color:#f59e0b;">Módulo BT<br>HC-05</td>
+                        <td>VCC</td><td><span class="pin-tag bg-pwr">5V</span></td><td>Alimentación</td>
+                    </tr>
+                    <tr><td>GND</td><td><span class="pin-tag bg-gnd">GND</span></td><td>Tierra</td></tr>
+                    <tr><td>TX</td><td><span class="pin-tag bg-com">D2</span></td><td>Software Serial RX</td></tr>
+                    <tr><td>RX</td><td><span class="pin-tag bg-com">D3</span></td><td>Software Serial TX</td></tr>
+
+                    <!-- USB -->
+                    <tr>
+                        <td rowspan="2" style="font-weight:bold; color:#3b82f6;">Puerto<br>USB</td>
+                        <td>D+ / D-</td><td><span class="pin-tag bg-gnd">USB</span></td><td>Datos a PC (Serial)</td>
+                    </tr>
+                    <tr><td>VBUS</td><td><span class="pin-tag bg-pwr">5V</span></td><td>Alimentación General</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
